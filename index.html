@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbital Ops Atlas</title>
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+    <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Mission Control Atlas</p>
+                <h1>Europe's civil space network, live on one page.</h1>
+                <p class="lede">
+                    Orbital Ops maps every current ESA member state's national space agency headquarters with a searchable
+                    data table and an interactive marker map ready for GitHub Pages deployment.
+                </p>
+                <p class="note">
+                    As of 2026-04-08 UTC, ESA lists 22 member states. Slovenia is currently an associate member, so it is not included below.
+                </p>
+            </div>
+            <div class="stats">
+                <article class="stat-card">
+                    <strong id="agency-count">22</strong>
+                    <span>ESA member-state agencies</span>
+                </article>
+                <article class="stat-card">
+                    <strong>22</strong>
+                    <span>Map markers</span>
+                </article>
+                <article class="stat-card">
+                    <strong>UTC</strong>
+                    <span>Memory-driven build workflow</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="grid">
+            <section class="panel table-panel">
+                <div class="panel-header">
+                    <h2>Agency Headquarters Table</h2>
+                    <p>Filter by agency, city, country, or address. Selecting a row will focus the matching headquarters marker.</p>
+                </div>
+                <div class="toolbar">
+                    <input id="filter-input" type="search" placeholder="Search agencies, countries, cities, or addresses">
+                    <div class="toolbar-meta">
+                        <span id="visible-count">22 visible</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Agency</th>
+                                <th>City</th>
+                                <th>Country</th>
+                                <th>Address</th>
+                                <th>Latitude</th>
+                                <th>Longitude</th>
+                            </tr>
+                        </thead>
+                        <tbody id="agency-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel map-panel">
+                <div class="panel-header">
+                    <h2>Interactive Network Map</h2>
+                    <p>Mission Control can inspect the whole ESA footprint, then jump into a specific national headquarters in one click.</p>
+                </div>
+                <div id="selection-summary" class="selection-summary">
+                    Select a row or marker to inspect a headquarters.
+                </div>
+                <div id="map" aria-label="Map of ESA member-state space agency headquarters"></div>
+            </section>
+        </section>
+
+        <section class="memory-panel">
+            <h2>Agent Memory In Process</h2>
+            <p>
+                This build follows the challenge memory loop: research the official member roster first, keep deployment constraints visible,
+                and capture lessons that reduce repeated delays.
+            </p>
+            <ul>
+                <li>Check the current ESA roster before coding the dataset.</li>
+                <li>Build for the final deployment target first, which is GitHub Pages.</li>
+                <li>Keep the data layer separate so the page can evolve without rewriting the UI.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+    <script src="./assets/agencies.js"></script>
+    <script src="./assets/app.js"></script>
+</body>
+</html>
